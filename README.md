@@ -1,50 +1,47 @@
-# Datacore Python Client
+# datacore-python
 
-[![PyPI version](https://img.shields.io/pypi/v/datacore-vn.svg)](https://pypi.org/project/datacore-vn/)
-[![Python versions](https://img.shields.io/pypi/pyversions/datacore-vn.svg)](https://pypi.org/project/datacore-vn/)
-[![CI](https://github.com/DataCore-VietNam/DataCore/actions/workflows/ci.yml/badge.svg)](https://github.com/DataCore-VietNam/DataCore/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/pypi/l/datacore-vn.svg)](https://github.com/DataCore-VietNam/DataCore/blob/main/LICENSE)
+[![PyPI version](https://img.shields.io/pypi/v/datacore.svg)](https://pypi.org/project/datacore/)
+[![Python versions](https://img.shields.io/pypi/pyversions/datacore.svg)](https://pypi.org/project/datacore/)
+[![CI](https://github.com/DataCore-VietNam/datacore-python/actions/workflows/ci.yml/badge.svg)](https://github.com/DataCore-VietNam/datacore-python/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/pypi/l/datacore.svg)](https://github.com/DataCore-VietNam/datacore-python/blob/main/LICENSE)
 
 Python client library for the Datacore API — supports two access modes:
 
 - **Demo**: Preview datasets without an API key
 - **Paid**: Full access with an API key
 
-> **Distribution name vs. import name**: install as `datacore-vn`, import as
-> `datacore`. (Same pattern as `pip install scikit-learn` → `import sklearn`.)
-> The shorter `datacore` distribution name on PyPI belongs to an unrelated
-> abandoned 2022 project; `datacore-vn` is our permanent distribution name.
+
 
 ## Installation
 
 From PyPI:
 
 ```bash
-pip install datacore-vn                # core (pandas-only)
-pip install "datacore-vn[polars]"      # also installs polars
-pip install "datacore-vn[all]"         # all optional extras
+pip install datacore                # core (pandas-only)
+pip install "datacore[polars]"      # also installs polars
+pip install "datacore[all]"         # all optional extras
 ```
 
 Or with `uv`:
 
 ```bash
-uv add datacore-vn
-uv add "datacore-vn[polars]"
+uv add datacore
+uv add "datacore[polars]"
 ```
 
 From GitHub directly:
 
 ```bash
-pip install git+https://github.com/DataCore-VietNam/DataCore.git
-pip install "datacore-vn[polars] @ git+https://github.com/DataCore-VietNam/DataCore.git"
+pip install git+https://github.com/DataCore-VietNam/datacore-python.git
+pip install "datacore[polars] @ git+https://github.com/DataCore-VietNam/datacore-python.git"
 ```
 
 For contributors only (you do **not** need this to use the library — the
 commands above are all an end user needs):
 
 ```bash
-git clone https://github.com/DataCore-VietNam/DataCore.git
-cd DataCore
+git clone https://github.com/DataCore-VietNam/datacore-python.git
+cd datacore-python
 pip install -e ".[dev]"
 ```
 
@@ -152,7 +149,7 @@ df = client.get_dataframe("dataset_historical_price", limit=100)
 
 ### 3b. Polars output (optional)
 
-If you installed with `pip install "datacore-vn[polars]"`, you can ask for a
+If you installed with `pip install "datacore[polars]"`, you can ask for a
 [polars](https://pola.rs/) `DataFrame` instead of pandas:
 
 ```python
