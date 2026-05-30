@@ -3,7 +3,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "datacore-vn"
+name = "datacore"
 version = "1.0.0"
 description = "Python client for the Datacore API (https://datacore.vn). Imported as `datacore`."
 readme = "README.md"
@@ -47,9 +47,9 @@ dev    = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/DataCore-VietNam/DataCore"
-Repository = "https://github.com/DataCore-VietNam/DataCore"
-Issues = "https://github.com/DataCore-VietNam/DataCore/issues"
+Homepage = "https://github.com/DataCore-VietNam/datacore-python"
+Repository = "https://github.com/DataCore-VietNam/datacore-python"
+Issues = "https://github.com/DataCore-VietNam/datacore-python/issues"
 
 [tool.setuptools]
 packages = ["datacore"]
