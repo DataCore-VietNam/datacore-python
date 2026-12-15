@@ -3,6 +3,18 @@
 All notable changes to `datacore` are recorded here. This project follows
 [Semantic Versioning](https://semver.org/) (MAJOR.MINOR.PATCH).
 
+## [Unreleased]
+
+### Changed
+- Python 3.9 is no longer supported: `requires-python` is now `>=3.10` and
+  CI tests Python 3.10 to 3.13. Python 3.9 reached end of life in October 2025
+  and is no longer available on the GitHub-hosted Ubuntu runners.
+- CI lint now uses an explicit ruff rule set, so new ruff releases cannot
+  break the build by enabling extra rules.
+
+### Removed
+- The `test_demo.ipynb` scratch notebook.
+
 ## [1.0.0] - 2026-05-15
 
 First official **stable** release. The public API is now considered
@@ -56,7 +68,7 @@ Initial public release.
 - `paginate()` called a non-existent `self.get_dataframe()` method,
   raising `AttributeError` on first iteration. Method now exists.
 - `AuthenticationError` base class had a leftover edit artifact
-  (`DatoreError if False else DatacoreError`) — restored to
+  (`DatoreError if False else DatacoreError`) - restored to
   `DatacoreError`.
 - `preview_raw()` used bare `requests.get`, bypassing the session and
   its configured headers / connection pool. Now uses `self.session.get`.
